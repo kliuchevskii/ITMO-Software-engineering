@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/assets/style.css}"><script defer th:src="@{/assets/app.js}"></script><title>Проверка точек</title></head><body><header><div>Ключевский Дмитрий Олегович · P3208 · Вариант 766540</div><nav><a th:href="@{/}">Статистика</a><a th:href="@{/points}">Проверка точек</a></nav></header>
+<main><h1>Проверка точки</h1><div class="columns"><form method="post" th:action="@{/points}" id="point-form">
+<fieldset><legend>Координата X</legend><button type="button" th:each="x : ${xs}" th:attr="data-x=${x}" th:text="${x}" aria-pressed="false"></button></fieldset><input type="hidden" name="x">
+<label for="y">Координата Y (−5 &lt; Y &lt; 5)</label><input id="y" name="y" type="text" inputmode="decimal">
+<fieldset><legend>Радиус R</legend><button type="button" th:each="r : ${radii}" th:attr="data-r=${r}" th:text="${r}" aria-pressed="false"></button></fieldset><input type="hidden" name="r"><button type="submit">Проверить</button></form>
+<svg id="plot" viewBox="-150 -150 300 300" aria-label="Область проверки">
+<path fill="#79b8e4" d="M-100 0V-100H0 A100 100 0 0 1 100 0H50L0 50V0Z"/>
+<path stroke="#233c54" fill="none" d="M-145 0H145l-5 -3m5 3l-5 3 M0 145V-145l-3 5m3 -5l3 5"/>
+<g font-size="8"><text x="140" y="-6">X</text><text x="5" y="-139">Y</text>
+<g th:each="i : ${ticks}"><text th:attr="x=${50*i}" y="-4" text-anchor="middle" th:text="${i == -2 ? '−R' : i == -1 ? '−R/2' : i == 1 ? 'R/2' : 'R'}"></text>
+<text x="3" th:attr="y=${-50*i}" th:text="${i == -2 ? '−R' : i == -1 ? '−R/2' : i == 1 ? 'R/2' : 'R'}"></text></g></g><g id="marks"></g></svg></div>
+<p role="status" id="message"></p><h2>История проверок</h2><table><thead><tr><th>X</th><th>Y</th><th>R</th><th>Результат</th></tr></thead>
+<tbody><tr th:each="p : ${rows}" th:attr="data-hit=${p.hit()}"><td th:text="${p.x()}"></td><td th:text="${p.y()}"></td><td th:text="${p.radius()}"></td><td th:text="${p.hit() ? 'Попадание' : 'Промах'}"></td></tr></tbody></table></main></body></html>
