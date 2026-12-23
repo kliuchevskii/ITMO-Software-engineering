@@ -1,1 +1,12 @@
+<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/assets/style.css}"><script defer th:src="@{/assets/app.js}"></script><title>Статистика проверок</title></head><body><header><div>Ключевский Дмитрий Олегович · P3208 · Вариант 766540</div><nav><a th:href="@{/}">Статистика</a><a th:href="@{/points}">Проверка точек</a></nav></header>
+<main><h1>Статистика проверок</h1><section class="metrics">
+<div>Всего точек<strong th:text="${stats.total()}">0</strong></div>
+<div>Попадания<strong th:text="${stats.hits()}">0</strong></div>
+<div>Промахи<strong th:text="${stats.misses()}">0</strong></div></section>
+<p>Последняя очистка: <span th:text="${cleared}"></span></p>
+<button id="open-clear">Очистить историю</button>
+<dialog id="confirm-clear" aria-labelledby="confirm-title"><h2 id="confirm-title">Очистить общую историю?</h2>
+<p>Все сохранённые точки будут удалены для всех пользователей.</p>
+<form method="post" th:action="@{/clear}"><button type="button" id="cancel" autofocus>Отмена</button>
+<button type="submit">Очистить</button></form></dialog><p role="status" id="message"></p></main></body></html>
 
